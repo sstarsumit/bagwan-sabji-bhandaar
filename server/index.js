@@ -23,9 +23,8 @@ import { startScheduler } from './services/scheduler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-// API_PORT is used on purpose: some hosts set PORT for their own service,
-// which would make the API bind to the wrong port and fail to start.
-const PORT = Number(process.env.API_PORT) || 5000;
+// Local dev uses API_PORT. Cloud hosts such as Render set PORT.
+const PORT = Number(process.env.API_PORT) || Number(process.env.PORT) || 5000;
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') ?? true }));
 app.use(express.json({ limit: '256kb' }));
@@ -54,6 +53,15 @@ app.use('/api/geo', geoRouter);
 app.use('/api/recipes', recipesRouter);
 app.use('/api/seasonal', seasonalRouter);
 app.use('/api/admin', adminRouter);
+
+// Production: serve the built React app (shop + admin) from the same server.
+const distDir = path.resolve(__dirname, '../dist');
+if (fs.existsSync(path.join(distDir, 'index.html'))) {
+  app.use(express.static(distDir, { index: false, maxAge: '1h' }));
+  app.get(/^\/(?!api\/|uploads\/|socket\.io\/).*/, (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
 
 app.use((_req, res) => res.status(404).json({ error: 'Route not found' }));
 

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: bagwan-sabji-bhandaar
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: NODE_ENV
+        value: production
+      # MongoDB Atlas connection string. Required for accounts, orders and admin.
+      - key: MONGODB_URI
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: OWNER_NAME
+        value: Shop Owner
+      - key: OWNER_EMAIL
+        value: owner@bagwansabji.in
+      # Password for the first owner login. Type your own value in Render.
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SHOP_OWNER_WHATSAPP
+        value: "917610949115"
