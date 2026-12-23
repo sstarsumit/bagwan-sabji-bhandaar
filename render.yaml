@@ -9,8 +9,6 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22.17.0
-      - key: NODE_ENV
-        value: production
       # MongoDB Atlas connection string. Required for accounts, orders and admin.
       - key: MONGODB_URI
         sync: false
