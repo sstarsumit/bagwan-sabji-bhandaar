@@ -156,13 +156,14 @@ export default function CartDrawer({
     setForm(prev => {
       if (!user) return prev;
       const address = defaultAddress(user);
+      const simpleAddress = Boolean(address?.fullAddress && !address.houseNumber && !address.street && !address.locality);
       return {
         ...prev,
         name: prev.name || user.name || '',
         phone: prev.phone || onlyDigits(user.phone || '').slice(-10),
-        house: prev.house || address?.line1 || '',
-        street: prev.street || address?.line2 || '',
-        locality: prev.locality || address?.locality || address?.line2 || '',
+        house: prev.house || (simpleAddress ? '' : address?.houseNumber || address?.line1 || ''),
+        street: prev.street || (simpleAddress ? '' : address?.street || address?.line2 || ''),
+        locality: prev.locality || (simpleAddress ? address?.fullAddress || '' : address?.locality || address?.line2 || ''),
         city: prev.city || address?.city || settings.city || '',
         state: prev.state || address?.state || '',
         pincode: prev.pincode || address?.pincode || '',

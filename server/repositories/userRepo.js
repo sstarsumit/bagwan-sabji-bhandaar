@@ -23,6 +23,27 @@ export function normalizeEmail(email) {
   return String(email ?? '').trim().toLowerCase();
 }
 
+/** Keeps the last 10 digits of an Indian mobile number. */
+export function normalizePhone(phone) {
+  let digits = String(phone ?? '').replace(/\D/g, '');
+  if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(-10);
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  return digits;
+}
+
+/** Finds a customer account by mobile number. Admin accounts are never matched. */
+export async function findUserByPhone(phone) {
+  const digits = normalizePhone(phone);
+  if (digits.length !== 10) return null;
+  if (isDatabaseConnected()) {
+    const doc = await User.findOne({ role: 'customer', phone: new RegExp(`${digits}$`) })
+      .select('+passwordHash')
+      .lean();
+    return doc ? { ...doc, id: String(doc._id) } : null;
+  }
+  return memory.users.find(u => (u.role ?? 'customer') === 'customer' && normalizePhone(u.phone) === digits) ?? null;
+}
+
 export async function findUserByEmail(email) {
   const normalized = normalizeEmail(email);
   if (isDatabaseConnected()) {

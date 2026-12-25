@@ -67,6 +67,14 @@ export async function login(email: string, password: string) {
   return user;
 }
 
+/** Customer sign-in with mobile number and delivery address. */
+export async function loginWithPhone(phone: string, address: string) {
+  const { token, user } = await apiLogin({ phone, address });
+  writeToken(token);
+  setState({ user, ready: true });
+  return user;
+}
+
 export async function register(input: { name: string; email: string; phone?: string; password: string }) {
   const { token, user } = await apiRegister(input);
   writeToken(token);

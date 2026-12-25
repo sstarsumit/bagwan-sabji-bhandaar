@@ -24,10 +24,10 @@ const addressSchema = new mongoose.Schema(
 
 const userSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true },
+    name: { type: String, default: '', trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     phone: { type: String, default: '', trim: true },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: { type: String, default: '', select: false },
     addresses: { type: [addressSchema], default: [] },
     role: { type: String, enum: ['customer', 'admin'], default: 'customer', index: true },
     // Staff permission level. null for customers.

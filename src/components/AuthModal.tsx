@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { login, register } from '../store/auth';
+import { loginWithPhone } from '../store/auth';
 
 export default function AuthModal({
   open,
@@ -11,30 +11,28 @@ export default function AuthModal({
   onClose: () => void;
   onSuccess?: () => void;
 }) {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const update = (key: keyof typeof form) => (event: React.ChangeEvent<HTMLInputElement>) =>
-    setForm(prev => ({ ...prev, [key]: event.target.value }));
-
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    const digits = phone.replace(/\D/g, '').slice(-10);
+    if (digits.length !== 10) {
+      setError('Enter a valid 10-digit mobile number');
+      return;
+    }
+    if (address.trim().length < 8) {
+      setError('Enter your full delivery address');
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
-      if (mode === 'login') {
-        await login(form.email, form.password);
-      } else {
-        await register({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          password: form.password
-        });
-      }
-      setForm({ name: '', email: '', phone: '', password: '' });
+      await loginWithPhone(digits, address.trim());
+      setPhone('');
+      setAddress('');
       onSuccess?.();
       onClose();
     } catch (err) {
@@ -67,7 +65,7 @@ export default function AuthModal({
               className="pointer-events-auto relative max-h-[calc(100dvh-2rem)] w-full max-w-[420px] overflow-y-auto rounded-[32px] border border-white/10 bg-[var(--leaf-800)] p-5 text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:p-7"
               role="dialog"
               aria-modal="true"
-              aria-label={mode === 'login' ? 'Sign in' : 'Create account'}
+              aria-label="Sign in"
             >
               <div className="aurora aurora-a -right-16 -top-24 h-56 w-56 opacity-25" />
 
@@ -83,56 +81,34 @@ export default function AuthModal({
                 <img
                   src="/brand/logo.webp"
                   alt="Bagwan Sabji Bhandaar"
-                  className="h-20 w-20 rounded-2xl bg-white p-2 object-contain shadow-lg sm:h-24 sm:w-24"
+                  className="h-16 w-16 rounded-2xl bg-white p-2 object-contain shadow-lg sm:h-20 sm:w-20"
                 />
 
-                <h3 className="font-display mt-5 text-2xl font-black">
-                  {mode === 'login' ? 'Welcome back' : 'Create your account'}
-                </h3>
+                <h3 className="font-display mt-5 text-2xl font-black">Sign in</h3>
                 <p className="mt-1.5 text-[13px] text-white/45">
-                  {mode === 'login'
-                    ? 'Sign in to see your addresses and past orders.'
-                    : 'Save addresses once and reorder in a tap.'}
+                  Enter your mobile number and delivery address. New customers get an account automatically.
                 </p>
 
                 <form onSubmit={submit} className="mt-6 space-y-3">
-                  {mode === 'register' && (
-                    <input
-                      className={inputClass}
-                      placeholder="Full name"
-                      value={form.name}
-                      onChange={update('name')}
-                      autoComplete="name"
-                      required
-                    />
-                  )}
                   <input
                     className={inputClass}
-                    type="email"
-                    placeholder="Email address"
-                    value={form.email}
-                    onChange={update('email')}
-                    autoComplete="email"
+                    type="tel"
+                    inputMode="numeric"
+                    placeholder="10-digit mobile number"
+                    value={phone}
+                    onChange={event => setPhone(event.target.value.replace(/\D/g, '').slice(-10))}
+                    autoComplete="tel"
+                    maxLength={10}
                     required
                   />
-                  {mode === 'register' && (
-                    <input
-                      className={inputClass}
-                      placeholder="Mobile number (optional)"
-                      value={form.phone}
-                      onChange={update('phone')}
-                      inputMode="tel"
-                      autoComplete="tel"
-                    />
-                  )}
-                  <input
-                    className={inputClass}
-                    type="password"
-                    placeholder={mode === 'register' ? 'Password (6+ characters)' : 'Password'}
-                    value={form.password}
-                    onChange={update('password')}
-                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                    minLength={6}
+                  <textarea
+                    className={`${inputClass} min-h-[88px] resize-y`}
+                    placeholder="Full delivery address (house, street, area, city, PIN)"
+                    value={address}
+                    onChange={event => setAddress(event.target.value)}
+                    autoComplete="street-address"
+                    maxLength={300}
+                    rows={3}
                     required
                   />
 
@@ -145,21 +121,12 @@ export default function AuthModal({
                     disabled={busy}
                     className="sheen w-full rounded-full bg-[var(--lime)] py-3.5 text-[14px] font-bold text-[var(--leaf-900)] transition hover:bg-[#d6ff6f] disabled:opacity-60"
                   >
-                    {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
+                    {busy ? 'Please wait…' : 'Continue'}
                   </button>
                 </form>
 
                 <p className="mt-5 text-center text-[12px] text-white/45">
-                  {mode === 'login' ? 'New to Bagwan Sabji Bhandaar?' : 'Already have an account?'}{' '}
-                  <button
-                    onClick={() => {
-                      setMode(mode === 'login' ? 'register' : 'login');
-                      setError(null);
-                    }}
-                    className="font-semibold text-[var(--lime)] underline underline-offset-2"
-                  >
-                    {mode === 'login' ? 'Create an account' : 'Sign in instead'}
-                  </button>
+                  We use your mobile number and address to save your orders and deliver faster.
                 </p>
               </div>
             </motion.div>

@@ -364,7 +364,9 @@ export async function apiRegister(input: {
   });
 }
 
-export async function apiLogin(input: { email: string; password: string }): Promise<AuthResponse> {
+export type LoginInput = { email: string; password: string } | { phone: string; address: string };
+
+export async function apiLogin(input: LoginInput): Promise<AuthResponse> {
   return request<AuthResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify(input)

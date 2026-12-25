@@ -208,7 +208,7 @@ export default function AccountPanel({
               <div>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink)]/40">Your account</p>
                 <h3 className="font-display text-xl font-bold text-[var(--leaf-900)]">
-                  {user ? user.name : 'Guest'}
+                  {user ? user.name || user.phone : 'Guest'}
                 </h3>
               </div>
               <button
@@ -267,8 +267,14 @@ export default function AccountPanel({
                   {tab === 'profile' && (
                     <form onSubmit={saveProfile} className="space-y-4">
                       <div className="rounded-2xl border border-[var(--leaf-900)]/8 bg-white p-4">
-                        <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--ink)]/35">Email</p>
-                        <p className="mt-1 text-[14px] font-semibold text-[var(--leaf-900)]">{user.email}</p>
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--ink)]/35">Mobile number</p>
+                        <p className="mt-1 text-[14px] font-semibold text-[var(--leaf-900)]">{user.phone || 'Not added'}</p>
+                        {user.email && !user.email.endsWith('@customers.local') && (
+                          <>
+                            <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-[var(--ink)]/35">Email</p>
+                            <p className="mt-1 text-[13px] font-semibold text-[var(--leaf-900)]">{user.email}</p>
+                          </>
+                        )}
                         {user.createdAt && (
                           <p className="mt-1 text-[11px] text-[var(--ink)]/40">
                             Member since {formatDate(user.createdAt)}
@@ -278,26 +284,13 @@ export default function AccountPanel({
 
                       <label className="block">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)]/45">
-                          Full name
+                          Full name (optional)
                         </span>
                         <input
                           className={`${inputClass} mt-1.5`}
                           value={profile.name}
+                          placeholder="Your name"
                           onChange={event => setProfile({ ...profile, name: event.target.value })}
-                          required
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)]/45">
-                          Mobile number
-                        </span>
-                        <input
-                          className={`${inputClass} mt-1.5`}
-                          value={profile.phone}
-                          inputMode="tel"
-                          placeholder="For delivery updates"
-                          onChange={event => setProfile({ ...profile, phone: event.target.value })}
                         />
                       </label>
 
