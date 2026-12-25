@@ -78,7 +78,7 @@ export default function AboutPage() {
               <img src="/brand/logo.webp" alt="Bagwan Sabji Bhandaar logo" className="h-full w-full object-contain" />
             </span>
             <span className="min-w-0 leading-none">
-              <span className="font-display block truncate text-[13px] font-bold tracking-tight sm:text-[14px]">Bagwan Sabji Bhandaar</span>
+              <span className="font-display block text-[12px] font-bold leading-[1.05] tracking-tight sm:truncate sm:text-[14px] sm:leading-none">Bagwan Sabji Bhandaar</span>
               <span className="mt-0.5 hidden text-[9px] uppercase tracking-[0.2em] text-white/45 sm:block">
                 Fresh Sabzi, Seedha Aapke Ghar
               </span>
