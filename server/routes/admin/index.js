@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import sharp from 'sharp';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,19 +57,28 @@ router.use('/settings', settingsRouter);
 router.use('/recipes', requirePermission('content'), recipesRouter);
 router.use('/seasonal', requirePermission('content'), seasonalRouter);
 
-// Image upload for products and content -> saved in public/uploads and served as /uploads/<file>.
+// Image upload for products and content -> resized to max 1200px WebP so it fits phone and PC,
+// saved in public/uploads and served as /uploads/<file>.
 router.post('/uploads', anyPermission(['products', 'content']), (req, res) => {
-  upload.single('image')(req, res, error => {
+  upload.single('image')(req, res, async error => {
     if (error) {
       return res.status(400).json({ error: error.message || 'Image upload failed' });
     }
     if (!req.file) return res.status(400).json({ error: 'Choose an image file' });
 
-    const ext = req.file.mimetype === 'image/png' ? 'png' : req.file.mimetype === 'image/webp' ? 'webp' : 'jpg';
-    const prefix = req.admin && hasPermission(req.admin.adminRole, 'products') ? 'product' : 'content';
-    const filename = `${prefix}-${randomUUID().slice(0, 8)}.${ext}`;
-    fs.writeFileSync(path.join(uploadDir, filename), req.file.buffer);
-    return res.status(201).json({ data: { url: `/uploads/${filename}` } });
+    try {
+      const resized = await sharp(req.file.buffer)
+        .rotate()
+        .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer();
+      const prefix = req.admin && hasPermission(req.admin.adminRole, 'products') ? 'product' : 'content';
+      const filename = `${prefix}-${randomUUID().slice(0, 8)}.webp`;
+      fs.writeFileSync(path.join(uploadDir, filename), resized);
+      return res.status(201).json({ data: { url: `/uploads/${filename}` } });
+    } catch (err) {
+      return res.status(400).json({ error: 'Could not read this image. Try another JPG, PNG or WebP file.' });
+    }
   });
 });
 
