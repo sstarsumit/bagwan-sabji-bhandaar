@@ -69,13 +69,13 @@ function Nav({
   return (
     <>
       <div className="sticky top-0 z-50 px-3 pt-2 sm:px-5 sm:pt-3">
-        <nav className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 rounded-full border border-[var(--leaf-900)]/8 bg-[var(--paper)]/90 px-2.5 py-2 shadow-[0_10px_40px_-24px_rgba(4,18,10,0.5)] backdrop-blur-xl sm:px-5 sm:py-3">
+        <nav className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 rounded-full border border-[var(--leaf-900)]/8 bg-[var(--paper)] px-2.5 py-2 shadow-[0_10px_40px_-24px_rgba(4,18,10,0.5)] sm:px-5 sm:py-3">
           <a href="#top" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[var(--leaf-900)]/8 sm:h-20 sm:w-20 sm:rounded-2xl sm:p-2">
               <img src="/brand/logo.webp" alt="Bagwan Sabji Bhandaar logo" className="h-full w-full object-contain" />
             </span>
             <span className="min-w-0 leading-none">
-              <span className="font-display block truncate text-[15px] font-bold tracking-tight text-[var(--leaf-900)] sm:text-[22px]">
+              <span className="font-display block text-[13px] font-bold leading-[1.05] tracking-tight text-[var(--leaf-900)] sm:truncate sm:text-[22px] sm:leading-none">
                 Bagwan Sabji Bhandaar
               </span>
               <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-[var(--ink)]/35 sm:block">

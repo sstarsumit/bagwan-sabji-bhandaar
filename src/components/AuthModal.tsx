@@ -64,7 +64,7 @@ export default function AuthModal({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-              className="pointer-events-auto relative w-full max-w-[420px] overflow-hidden rounded-[32px] border border-white/10 bg-[var(--leaf-800)] p-6 text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:p-7"
+              className="pointer-events-auto relative max-h-[calc(100dvh-2rem)] w-full max-w-[420px] overflow-y-auto rounded-[32px] border border-white/10 bg-[var(--leaf-800)] p-5 text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:p-7"
               role="dialog"
               aria-modal="true"
               aria-label={mode === 'login' ? 'Sign in' : 'Create account'}
@@ -83,7 +83,7 @@ export default function AuthModal({
                 <img
                   src="/brand/logo.webp"
                   alt="Bagwan Sabji Bhandaar"
-                  className="h-24 w-24 rounded-2xl bg-white p-2 object-contain shadow-lg"
+                  className="h-20 w-20 rounded-2xl bg-white p-2 object-contain shadow-lg sm:h-24 sm:w-24"
                 />
 
                 <h3 className="font-display mt-5 text-2xl font-black">

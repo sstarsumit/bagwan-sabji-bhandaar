@@ -131,13 +131,13 @@ export default function ProductDetail({
         <button
           type="button"
           onClick={onClose}
-          className="sticky top-2 left-full z-20 mr-2 grid h-10 w-10 place-items-center rounded-full border border-[var(--leaf-900)]/10 bg-white text-[var(--leaf-900)] shadow sm:top-3 sm:mr-3 sm:h-9 sm:w-9"
+          className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-[var(--leaf-900)]/10 bg-white text-[var(--leaf-900)] shadow sm:h-9 sm:w-9"
           aria-label="Close product details"
         >
           ✕
         </button>
 
-        <div className="mt-[-40px] sm:mt-[-36px]">
+        <div>
           <img
             src={product.image}
             alt={product.name}

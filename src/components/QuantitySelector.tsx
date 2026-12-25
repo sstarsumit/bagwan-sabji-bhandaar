@@ -154,7 +154,7 @@ export default function QuantitySelector({
           onClick={() => press(-1)}
           disabled={minusDisabled}
           aria-label={value > 0 && value <= rules.minQty ? `Remove ${product.name}` : `Decrease ${product.name}`}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-lg font-bold text-[var(--leaf-900)] shadow-sm ring-1 ring-[var(--leaf-900)]/8 transition-all duration-150 hover:bg-[var(--cream)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
+          className={`grid shrink-0 place-items-center rounded-xl bg-white text-lg font-bold text-[var(--leaf-900)] shadow-sm ring-1 ring-[var(--leaf-900)]/8 transition-all duration-150 hover:bg-[var(--cream)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 ${compact ? 'h-9 w-9 sm:h-11 sm:w-11' : 'h-10 w-10 sm:h-11 sm:w-11'}`}
         >
           −
         </button>
@@ -175,10 +175,10 @@ export default function QuantitySelector({
                 : `Quantity in grams of ${product.name}`
             }
             aria-invalid={Boolean(error)}
-            placeholder={soldOut ? '—' : rules.saleType === 'piece' ? 'Qty' : 'Grams'}
-            className="h-10 w-full rounded-xl border-0 bg-transparent px-2 text-center text-[16px] font-bold text-[var(--leaf-900)] outline-none placeholder:font-medium placeholder:text-[var(--ink)]/30 sm:h-11 sm:text-[14px]"
+            placeholder={soldOut ? '—' : rules.saleType === 'piece' ? 'Qty' : compact ? 'gm' : 'Grams'}
+            className={`${compact ? 'h-9 sm:h-11' : 'h-10 sm:h-11'} w-full rounded-xl border-0 bg-transparent px-2 text-center text-[16px] font-bold text-[var(--leaf-900)] outline-none placeholder:font-medium placeholder:text-[var(--ink)]/30 sm:h-11 sm:text-[14px]`}
           />
-          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-[var(--ink)]/40">
+          <span className={`pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-[var(--ink)]/40 ${compact ? 'hidden sm:inline' : ''}`}>
             {suffix}
           </span>
         </div>
@@ -188,7 +188,7 @@ export default function QuantitySelector({
           onClick={() => press(1)}
           disabled={plusDisabled}
           aria-label={`Increase ${product.name}`}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--leaf-900)] text-lg font-bold text-[var(--lime)] shadow-sm transition-all duration-150 hover:bg-[var(--leaf-700)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
+          className={`grid shrink-0 place-items-center rounded-xl bg-[var(--leaf-900)] text-lg font-bold text-[var(--lime)] shadow-sm transition-all duration-150 hover:bg-[var(--leaf-700)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 ${compact ? 'h-9 w-9 sm:h-11 sm:w-11' : 'h-10 w-10 sm:h-11 sm:w-11'}`}
         >
           +
         </button>
