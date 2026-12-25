@@ -99,6 +99,17 @@ export default function QuantitySelector({
   const minusDisabled = soldOut || value <= 0;
   const active = value > 0;
 
+  // Short label for the compact card stepper: "250g", "1kg", "1 bunch", "2 pc".
+  const compactLabel = active
+    ? rules.saleType === 'piece'
+      ? `${value} ${rules.unit === 'bunch' ? 'bunch' : 'pc'}`
+      : presetLabel(product, value)
+    : rules.saleType === 'piece'
+      ? rules.unit === 'bunch'
+        ? 'bunch'
+        : 'pc'
+      : 'g';
+
   return (
     <div className={compact ? 'space-y-2' : 'space-y-2.5'}>
       {showPresets && (
@@ -141,58 +152,98 @@ export default function QuantitySelector({
         </div>
       )}
 
-      {/* Stepper + manual input */}
-      <div
-        className={`flex items-center gap-1 rounded-2xl border p-1 transition-colors duration-200 sm:gap-1.5 ${
-          active
-            ? 'border-[var(--leaf-600)]/45 bg-[var(--leaf-500)]/[0.07]'
-            : 'border-[var(--leaf-900)]/10 bg-white'
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => press(-1)}
-          disabled={minusDisabled}
-          aria-label={value > 0 && value <= rules.minQty ? `Remove ${product.name}` : `Decrease ${product.name}`}
-          className={`grid shrink-0 place-items-center rounded-xl bg-white text-lg font-bold text-[var(--leaf-900)] shadow-sm ring-1 ring-[var(--leaf-900)]/8 transition-all duration-150 hover:bg-[var(--cream)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 ${compact ? 'h-9 w-9 sm:h-11 sm:w-11' : 'h-10 w-10 sm:h-11 sm:w-11'}`}
+      {/* Stepper: fixed-size buttons + one flexible middle cell. Never wider than its parent. */}
+      {compact ? (
+        <div
+          className={`grid w-full max-w-full grid-cols-[32px_minmax(0,1fr)_32px] items-center gap-1 rounded-2xl border p-1 transition-colors duration-200 sm:grid-cols-[44px_minmax(0,1fr)_44px] sm:gap-1.5 ${
+            active
+              ? 'border-[var(--leaf-600)]/45 bg-[var(--leaf-500)]/[0.07]'
+              : 'border-[var(--leaf-900)]/10 bg-white'
+          }`}
         >
-          −
-        </button>
+          <button
+            type="button"
+            onClick={() => press(-1)}
+            disabled={minusDisabled}
+            aria-label={value > 0 && value <= rules.minQty ? `Remove ${product.name}` : `Decrease ${product.name}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white text-base font-bold leading-none text-[var(--leaf-900)] shadow-sm ring-1 ring-[var(--leaf-900)]/8 transition-all duration-150 hover:bg-[var(--cream)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 sm:text-lg"
+          >
+            −
+          </button>
 
-        <div className="relative min-w-0 flex-1">
-          <input
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            autoComplete="off"
-            value={draft}
-            onChange={event => commitManual(event.target.value)}
-            onBlur={resetDraft}
-            disabled={soldOut}
-            aria-label={
-              rules.saleType === 'piece'
-                ? `Number of ${rules.unit === 'bunch' ? 'bunches' : 'pieces'} of ${product.name}`
-                : `Quantity in grams of ${product.name}`
-            }
-            aria-invalid={Boolean(error)}
-            placeholder={soldOut ? '—' : rules.saleType === 'piece' ? 'Qty' : compact ? 'gm' : 'Grams'}
-            className={`${compact ? 'h-9 sm:h-11' : 'h-10 sm:h-11'} w-full rounded-xl border-0 bg-transparent px-2 text-center text-[16px] font-bold text-[var(--leaf-900)] outline-none placeholder:font-medium placeholder:text-[var(--ink)]/30 sm:h-11 sm:text-[14px]`}
-          />
-          <span className={`pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-[var(--ink)]/40 ${compact ? 'hidden sm:inline' : ''}`}>
-            {suffix}
+          <span
+            aria-live="polite"
+            aria-label={`${product.name} quantity: ${active ? formatQty(product, value) : 'not added'}`}
+            className={`block min-w-0 truncate text-center text-[11.5px] font-bold leading-none sm:text-[13px] ${
+              active ? 'text-[var(--leaf-900)]' : 'font-medium text-[var(--ink)]/35'
+            }`}
+          >
+            {compactLabel}
           </span>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => press(1)}
-          disabled={plusDisabled}
-          aria-label={`Increase ${product.name}`}
-          className={`grid shrink-0 place-items-center rounded-xl bg-[var(--leaf-900)] text-lg font-bold text-[var(--lime)] shadow-sm transition-all duration-150 hover:bg-[var(--leaf-700)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 ${compact ? 'h-9 w-9 sm:h-11 sm:w-11' : 'h-10 w-10 sm:h-11 sm:w-11'}`}
+          <button
+            type="button"
+            onClick={() => press(1)}
+            disabled={plusDisabled}
+            aria-label={`Increase ${product.name}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[var(--leaf-900)] text-base font-bold leading-none text-[var(--lime)] shadow-sm transition-all duration-150 hover:bg-[var(--leaf-700)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11 sm:text-lg"
+          >
+            +
+          </button>
+        </div>
+      ) : (
+        <div
+          className={`flex w-full max-w-full items-center gap-1.5 rounded-2xl border p-1.5 transition-colors duration-200 ${
+            active
+              ? 'border-[var(--leaf-600)]/45 bg-[var(--leaf-500)]/[0.07]'
+              : 'border-[var(--leaf-900)]/10 bg-white'
+          }`}
         >
-          +
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => press(-1)}
+            disabled={minusDisabled}
+            aria-label={value > 0 && value <= rules.minQty ? `Remove ${product.name}` : `Decrease ${product.name}`}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-lg font-bold leading-none text-[var(--leaf-900)] shadow-sm ring-1 ring-[var(--leaf-900)]/8 transition-all duration-150 hover:bg-[var(--cream)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
+          >
+            −
+          </button>
+
+          <div className="relative min-w-0 flex-1">
+            <input
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              value={draft}
+              onChange={event => commitManual(event.target.value)}
+              onBlur={resetDraft}
+              disabled={soldOut}
+              aria-label={
+                rules.saleType === 'piece'
+                  ? `Number of ${rules.unit === 'bunch' ? 'bunches' : 'pieces'} of ${product.name}`
+                  : `Quantity in grams of ${product.name}`
+              }
+              aria-invalid={Boolean(error)}
+              placeholder={soldOut ? '—' : rules.saleType === 'piece' ? 'Qty' : 'Grams'}
+              className="block h-10 w-full min-w-0 rounded-xl border-0 bg-transparent pl-2 pr-7 text-center text-[16px] font-bold text-[var(--leaf-900)] outline-none placeholder:font-medium placeholder:text-[var(--ink)]/30 sm:h-11 sm:text-[14px]"
+            />
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-[var(--ink)]/40">
+              {suffix}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => press(1)}
+            disabled={plusDisabled}
+            aria-label={`Increase ${product.name}`}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--leaf-900)] text-lg font-bold leading-none text-[var(--lime)] shadow-sm transition-all duration-150 hover:bg-[var(--leaf-700)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
+          >
+            +
+          </button>
+        </div>
+      )}
 
       {error && (
         <p role="alert" className="rounded-lg bg-red-50 px-2.5 py-1.5 text-[11px] font-medium text-red-700">

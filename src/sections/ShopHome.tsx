@@ -39,11 +39,11 @@ function SectionHead({
       <span className="inline-flex items-center gap-2 rounded-full border border-[var(--leaf-900)]/10 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--leaf-600)]">
         {kicker}
       </span>
-      <h2 className="font-display mt-4 text-[clamp(1.85rem,4vw,3rem)] font-black text-[var(--leaf-900)]">
+      <h2 className="font-display mt-3 text-[clamp(1.6rem,6.5vw,3rem)] font-black text-[var(--leaf-900)] sm:mt-4">
         {title}
       </h2>
       {subtitle && (
-        <p className={`mt-3 max-w-[560px] text-[15px] leading-relaxed text-[var(--ink)]/55 ${align === 'center' ? 'mx-auto' : ''}`}>
+        <p className={`mt-2.5 max-w-[560px] text-[13.5px] leading-relaxed text-[var(--ink)]/55 sm:mt-3 sm:text-[15px] ${align === 'center' ? 'mx-auto' : ''}`}>
           {subtitle}
         </p>
       )}
@@ -68,14 +68,14 @@ function Nav({
 }) {
   return (
     <>
-      <div className="sticky top-0 z-50 px-3 pt-2 sm:px-5 sm:pt-3">
-        <nav className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 rounded-full border border-[var(--leaf-900)]/8 bg-[var(--paper)] px-2.5 py-2 shadow-[0_10px_40px_-24px_rgba(4,18,10,0.5)] sm:px-5 sm:py-3">
+      <div className="sticky top-0 z-50 px-2.5 pt-2 sm:px-5 sm:pt-3">
+        <nav className="mx-auto flex max-w-[1240px] items-center justify-between gap-1.5 rounded-full border border-[var(--leaf-900)]/8 bg-[var(--paper)] px-2 py-1.5 shadow-[0_10px_40px_-24px_rgba(4,18,10,0.5)] sm:gap-2 sm:px-5 sm:py-3">
           <a href="#top" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[var(--leaf-900)]/8 sm:h-20 sm:w-20 sm:rounded-2xl sm:p-2">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[var(--leaf-900)]/8 sm:h-20 sm:w-20 sm:rounded-2xl sm:p-2">
               <img src="/brand/logo.webp" alt="Bagwan Sabji Bhandaar logo" className="h-full w-full object-contain" />
             </span>
-            <span className="min-w-0 leading-none">
-              <span className="font-display block text-[13px] font-bold leading-[1.05] tracking-tight text-[var(--leaf-900)] sm:truncate sm:text-[22px] sm:leading-none">
+            <span className="min-w-0 flex-1 leading-none">
+              <span className="font-display block break-words text-[12.5px] font-bold leading-[1.08] tracking-tight text-[var(--leaf-900)] sm:truncate sm:text-[22px] sm:leading-none">
                 Bagwan Sabji Bhandaar
               </span>
               <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-[var(--ink)]/35 sm:block">
@@ -103,7 +103,7 @@ function Nav({
             </a>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <span className="hidden items-center gap-1.5 rounded-full bg-[var(--cream)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--leaf-600)] xl:inline-flex">
               <span className={`h-1.5 w-1.5 rounded-full ${status === 'live' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
               {status === 'live' ? 'Live' : 'Offline'}
@@ -111,7 +111,7 @@ function Nav({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="flex h-10 items-center gap-1.5 rounded-full border border-[var(--leaf-900)]/10 bg-white px-2.5 text-[12px] font-semibold text-[var(--leaf-900)] transition hover:bg-[var(--cream)] sm:h-auto sm:px-3.5 sm:py-2"
+              className="flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--leaf-900)]/10 bg-white px-0 text-[12px] font-semibold text-[var(--leaf-900)] transition hover:bg-[var(--cream)] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2"
               aria-label="Search products"
             >
               <svg
@@ -130,7 +130,7 @@ function Nav({
             </button>
             <button
               onClick={onAccount}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--leaf-900)]/10 bg-white text-[12px] font-semibold text-[var(--leaf-900)] transition hover:bg-[var(--cream)] sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--leaf-900)]/10 bg-white text-[12px] font-semibold text-[var(--leaf-900)] transition hover:bg-[var(--cream)] sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
               aria-label={userName ? 'Open your account' : 'Sign in'}
             >
               <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--leaf-900)] text-[10px] font-bold text-[var(--lime)]">
@@ -140,7 +140,7 @@ function Nav({
             </button>
             <button
               onClick={onOpenCart}
-              className="relative flex h-10 items-center gap-1.5 rounded-full bg-[var(--leaf-900)] px-2.5 text-[12px] font-semibold text-white transition hover:bg-[var(--leaf-700)] sm:h-auto sm:gap-2 sm:px-4 sm:py-2"
+              className="relative flex h-10 shrink-0 items-center gap-1 rounded-full bg-[var(--leaf-900)] px-2 text-[12px] font-semibold text-white transition hover:bg-[var(--leaf-700)] sm:h-auto sm:gap-2 sm:px-4 sm:py-2"
               aria-label={`Open basket with ${cartQty} items`}
             >
               <span aria-hidden>🧺</span>
@@ -154,7 +154,7 @@ function Nav({
       </div>
 
       <div
-        className="mx-auto mt-2 flex max-w-[1240px] gap-1.5 overflow-x-auto px-3 pb-1 sm:px-5 lg:hidden"
+        className="no-scrollbar mx-auto mt-2 flex max-w-[1240px] snap-x flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-3 pb-1.5 sm:px-5 lg:hidden"
         aria-label="Shop sections"
       >
         {[
@@ -169,7 +169,7 @@ function Nav({
           <a
             key={label}
             href={href}
-            className="shrink-0 rounded-full border border-[var(--leaf-900)]/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)]/60"
+            className="shrink-0 snap-start whitespace-nowrap rounded-full border border-[var(--leaf-900)]/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)]/60"
           >
             {label}
           </a>
@@ -216,7 +216,7 @@ export default function ShopHome({
   );
 
   return (
-    <div id="top" className={`relative bg-[var(--paper)] ${cartQty > 0 ? 'pb-24 md:pb-0' : ''}`}>
+    <div id="top" className={`relative w-full max-w-full overflow-x-clip bg-[var(--paper)] ${cartQty > 0 ? 'pb-24 md:pb-0' : ''}`}>
       <Nav
         cartQty={cartQty}
         onOpenCart={onOpenCart}
@@ -263,8 +263,8 @@ export default function ShopHome({
       </section>
 
       {/* Fresh arrivals */}
-      <section id="arrivals" className="mx-auto max-w-[1240px] scroll-mt-28 px-5 py-12 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section id="arrivals" className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-9 sm:px-8 sm:py-12">
+        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <SectionHead
             kicker="Just picked"
             title="Today's fresh arrivals"
@@ -275,9 +275,9 @@ export default function ShopHome({
           </span>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
+        <div className="mt-5 grid grid-cols-2 items-stretch gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
           {products.slice(0, 5).map((product, index) => (
-            <Reveal key={product.id} delay={index * 0.05}>
+            <Reveal key={product.id} delay={index * 0.05} className="h-full min-w-0">
               <ProductCard product={product} />
             </Reveal>
           ))}
@@ -295,9 +295,9 @@ export default function ShopHome({
             title="Fresh fruits"
             subtitle="A small, honest fruit counter — same-day picked, never cold-stored."
           />
-          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-2 items-stretch gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4">
             {fruits.map((product, index) => (
-              <Reveal key={product.id} delay={index * 0.05}>
+              <Reveal key={product.id} delay={index * 0.05} className="h-full min-w-0">
                 <ProductCard product={product} />
               </Reveal>
             ))}
@@ -306,11 +306,11 @@ export default function ShopHome({
       </section>
 
       {/* Vegetables grid */}
-      <section id="shop" className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-12 sm:px-8 sm:py-14">
+      <section id="shop" className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-10 sm:px-8 sm:py-14">
         <SectionHead kicker="Full counter" title="All vegetables" />
-        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
+        <div className="mt-5 grid grid-cols-2 items-stretch gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
           {vegetables.map((product, index) => (
-            <Reveal key={product.id} delay={index * 0.03}>
+            <Reveal key={product.id} delay={index * 0.03} className="h-full min-w-0">
               <ProductCard product={product} compact />
             </Reveal>
           ))}
@@ -583,7 +583,7 @@ export default function ShopHome({
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
           {seasonal.map((product, index) => (
-            <Reveal key={product.id} delay={index * 0.05}>
+            <Reveal key={product.id} delay={index * 0.05} className="h-full min-w-0">
               <ProductCard product={product} />
             </Reveal>
           ))}
@@ -656,9 +656,9 @@ export default function ShopHome({
       </section>
 
       {/* Contact */}
-      <section id="contact" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="contact" className="mx-auto max-w-[1240px] scroll-mt-24 px-4 pb-20 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[var(--leaf-700)] to-[var(--leaf-900)] px-6 py-14 text-center text-white sm:px-12">
+          <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[var(--leaf-700)] to-[var(--leaf-900)] px-4 py-12 text-center text-white sm:px-12 sm:py-14">
             <div className="aurora aurora-c left-[10%] top-[-30%] opacity-30" />
             <div className="relative">
               <h2 className="font-display text-[clamp(1.8rem,4.2vw,3rem)] font-black">
